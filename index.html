@@ -115,7 +115,19 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .info .more{height:36px;padding:0 12px;border-radius:18px;background:var(--raise);font-size:13px;font-weight:600;flex:none}
 
 /* aksiyonlar */
-.actions{flex:none;display:grid;grid-template-columns:1fr 1.8fr 1fr;gap:8px}
+.actions{flex:none;display:grid;grid-template-columns:1fr 1.6fr 1fr 1fr;gap:6px}
+.btn.ready{background:#0c2466}
+.btn.ready small{color:var(--gold)}
+.task{display:flex;align-items:center;gap:12px;background:var(--raise);border-radius:14px;padding:12px;margin-bottom:8px}
+.task .tx{flex:1;min-width:0}
+.task .t1{font-size:15px;font-weight:600}
+.task .t2{font-size:13px;color:var(--gold);margin-top:2px;display:flex;align-items:center;gap:4px}
+.task .t2 svg{width:14px;height:14px}
+.task .pb{height:6px;border-radius:3px;background:#2a2a2a;margin-top:8px;overflow:hidden}
+.task .pb b{display:block;height:100%;background:var(--blue2)}
+.task .claim{height:40px;padding:0 16px;border-radius:12px;background:var(--blue);font-weight:700;font-size:14px;flex:none}
+.task .claim[disabled]{background:#2a2a2a;color:#777}
+.task.done{opacity:.5}
 .btn{height:56px;border-radius:16px;background:var(--raise);font-weight:600;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;transition:transform .08s,background .15s;text-align:center}
 .btn:active{transform:scale(.96)}
 .btn[disabled]{opacity:.35;cursor:default}
@@ -255,6 +267,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="actions">
     <button class="btn" id="sell" aria-label="Sat">Sat<small id="sellVal">sürükle</small></button>
     <button class="btn primary" id="crate">Kasa aç<small id="crateCost"></small></button>
+    <button class="btn" id="tasksBtn">Görev<small id="taskCount"></small></button>
     <button class="btn" id="garage">Garaj<small id="garageCount"></small></button>
   </div>
 </div>
@@ -268,7 +281,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="steps">
       <div class="step"><b>1</b>Kasa aç, garajına parça gelsin</div>
       <div class="step"><b>2</b>İki aynı parçayı üst üste sürükle: 2 Fox 38 → Fox 40</div>
-      <div class="step"><b>3</b>Siparişleri teslim et, coin kazan</div>
+      <div class="step"><b>3</b>Sipariş ve günlük görevlerle coin kazan, bedava kasaları kaçırma</div>
       <div class="step"><b>4</b>Son seviye parçaları topla, montajla. Seviye atladıkça yeni parçalar açılır</div>
     </div>
     <button class="btn primary wide" id="play">Başla</button>
@@ -285,6 +298,16 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="prog"><b id="garageProg"></b></div>
     <div id="garageList"></div>
     <button class="btn wide" id="garageClose">Kapat</button>
+  </div>
+</div>
+
+<div class="sheet" id="taskSheet" hidden>
+  <div class="body">
+    <div class="grab"></div>
+    <h2>Günlük görevler</h2>
+    <p class="sub" id="taskSub">Her gün yenilenir.</p>
+    <div id="taskList"></div>
+    <button class="btn wide" id="taskClose">Kapat</button>
   </div>
 </div>
 
@@ -351,15 +374,27 @@ const CHAINS=[
     ['SRAM SX Eagle','drive1'],['SRAM GX Eagle','drive2'],['Shimano XT','drive3'],['SRAM X01 DH','drive4']]},
   {id:'helmet', name:'Kask', lvl:3, items:[
     ['Fox Speedframe','helmet1'],['Troy Lee A3','helmet2'],['Fox Proframe','helmet3'],['Troy Lee D4','helmet4']]},
+  {id:'pedal', name:'Pedal', lvl:4, items:[
+    ['Shimano GR400','pedal1'],['Race Face Chester','pedal2'],['DMR Vault','pedal3'],['Crankbrothers Mallet DH','pedal4']]},
+  {id:'goggle', name:'Gözlük', lvl:4, items:[
+    ['100% Strata 2','goggle1'],['100% Accuri 2','goggle2'],['100% Racecraft 2','goggle3'],['Oakley Airbrake','goggle4']]},
 ];
 CHAINS.forEach(c=>c.lvl=c.lvl||1);
-const LEVEL_AT={2:14,3:26}; // bu kadar parça bulununca seviye atlanır
+const LEVEL_AT={2:14,3:26,4:34}; // bu kadar parça bulununca seviye atlanır
 const FINAL={name:'Yarışa hazır DH bisikleti',img:'final'};
 const COLS=5, ROWS=6, N=COLS*ROWS;
-const CRATE=3, START_COINS=60;
+const CRATE=3, START_COINS=150, FREE_EVERY=90, FREE_MAX=3, GIFT=150;
 const SAVE='dh-birlestir-v1';
 const TOTAL=CHAINS.reduce((a,c)=>a+c.items.length,0)+1;
-const ORDER_COINS=[0,0,7,16,34,70];
+const ORDER_COINS=[0,0,12,26,50,90];
+const TASK_POOL=[
+  {type:'merge',text:n=>n+' birleştirme yap',n:12,reward:40},
+  {type:'crate',text:n=>n+' kasa aç',n:15,reward:30},
+  {type:'order',text:n=>n+' sipariş teslim et',n:3,reward:50},
+  {type:'top',text:()=>'Bir zincirde son seviyeye ulaş',n:1,reward:60},
+  {type:'sell',text:n=>n+' parça sat',n:4,reward:25},
+  {type:'combo',text:n=>n+' kez kombo yap',n:3,reward:45},
+];
 
 const chainOf=id=>CHAINS.find(c=>c.id===id);
 const active=()=>CHAINS.filter(c=>c.lvl<=(S.level||1));
@@ -376,7 +411,7 @@ const coinSvg='<svg class="i"><use href="#i-coin"/></svg>';
 
 // ---- durum ----
 let S;
-function fresh(){ return {board:Array(N).fill(null),coins:START_COINS,score:0,found:{},best:(S&&S.best)||0,over:false,started:false,orders:[],delivered:0,builds:0,level:1}; }
+function fresh(){ return {board:Array(N).fill(null),coins:START_COINS,score:0,found:{},best:(S&&S.best)||0,over:false,started:false,orders:[],delivered:0,builds:0,level:1,gift2:true,free:1,freeTs:Date.now(),tasks:null}; }
 function load(){
   try{
     const j=JSON.parse(localStorage.getItem(SAVE)); if(!j||!Array.isArray(j.board)) return null;
@@ -386,7 +421,7 @@ function load(){
       j.coins=(j.coins||0)+extra.reduce((a,t)=>a+sellValue(t),0);
       j.board=Array(N).fill(null); keep.forEach((t,i)=>j.board[i]=t);
     }
-    j.orders=j.orders||[]; j.delivered=j.delivered||0; j.builds=j.builds||0; j.level=j.level||1;
+    j.orders=j.orders||[]; j.delivered=j.delivered||0; j.builds=j.builds||0; j.level=j.level||1; if(j.free==null){ j.free=1; j.freeTs=Date.now(); }
     return j;
   }catch(e){ return null; }
 }
@@ -467,7 +502,7 @@ function deliver(k,fromIdx){
     return;
   }
   const r=cells[i].getBoundingClientRect();
-  S.board[i]=null; S.coins+=o.coins; S.score+=40*o.l*o.l; S.delivered++;
+  S.board[i]=null; S.coins+=o.coins; S.score+=40*o.l*o.l; S.delivered++; taskProgress('order');
   S.orders.splice(k,1,newOrder()); if(sel===i) sel=-1;
   SFX.order(); buzz([15,30,15]);
   floatAt(r.left+r.width/2,r.top+r.height/2,'+'+o.coins+' coin',true);
@@ -501,8 +536,7 @@ function render(anim){
   if(lastCoins!==null&&lastCoins!==S.coins) bump('coinPill');
   if(lastScore!==null&&lastScore!==S.score) bump('scorePill');
   lastCoins=S.coins; lastScore=S.score;
-  $('crateCost').textContent=CRATE+' coin';
-  $('crate').disabled=S.coins<CRATE;
+  renderCrate(); renderTaskBtn();
   const st=sel>=0?S.board[sel]:null;
   $('sellVal').textContent=st?'+'+sellValue(st)+' coin':'sürükle';
   $('garageCount').textContent=Object.keys(S.found).length+'/'+TOTAL;
@@ -591,7 +625,8 @@ function discover(t){ const k=key(t); if(S.found[k]) return false; S.found[k]=1;
 function empties(){ const a=[]; S.board.forEach((t,i)=>{ if(!t) a.push(i); }); return a; }
 function openCrate(){
   if(S.over) return;
-  if(S.coins<CRATE){ SFX.nope(); toast('Coin yetmiyor. Sipariş teslim et, sat ya da birleştir.'); return; }
+  tickFree();
+  if(S.free<=0&&S.coins<CRATE){ SFX.nope(); toast('Coin yetmiyor. Bedava kasayı bekle, görev yap ya da sat.'); return; }
   const e=empties(); if(!e.length){ SFX.nope(); toast('Garaj dolu. Birleştir, sat ya da teslim et.'); return; }
   const i=e[Math.floor(Math.random()*e.length)];
   // siparişlerin istediği zincirlere biraz daha sık parça gelsin
@@ -599,7 +634,9 @@ function openCrate(){
   const lone=[]; const cnt={}; S.board.forEach(t=>{ if(t&&t.l===1) cnt[t.c]=(cnt[t.c]||0)+1; }); for(const c in cnt) if(cnt[c]%2===1) lone.push(c);
   const r=Math.random();
   const pick=r<.3&&lone.length?pickOne(lone):r<.55&&want.length?pickOne(want):pickOne(active()).id;
-  const t={c:pick,l:Math.random()<0.12?2:1}; S.board[i]=t; S.coins-=CRATE;
+  const t={c:pick,l:Math.random()<0.12?2:1}; S.board[i]=t;
+  if(S.free>0){ if(S.free===FREE_MAX) S.freeTs=Date.now(); S.free--; } else S.coins-=CRATE;
+  taskProgress('crate');
   SFX.crate();
   if(discover(t)) banner(t);
   sel=-1; afterMove({[i]:'spawn'});
@@ -609,8 +646,11 @@ function merge(from,to){
   const t=S.board[to]; const nt={c:t.c,l:t.l+1};
   S.board[to]=nt; S.board[from]=null;
   const gain=10*3**(nt.l-1);
-  S.coins+=nt.l-1; S.score+=gain;
+  S.coins+=nt.l*2-1; S.score+=gain;
   const isNew=discover(nt); if(isNew) S.score+=50;
+  const nowT=Date.now(); combo=(nowT-lastMerge<2600)?combo+1:1; lastMerge=nowT;
+  if(combo>=2){ S.coins+=combo; setTimeout(()=>floatText(to,'Kombo x'+combo+' +'+combo+' coin',true),180); if(combo===2) taskProgress('combo'); }
+  taskProgress('merge'); if(nt.l===maxLv(nt.c)) taskProgress('top');
   SFX.merge(nt.l); buzz(nt.l===maxLv(nt.c)?[20,40,30]:15);
   sel=to; afterMove({[to]:'pop'});
   burst(to); floatText(to,'+'+(gain+(isNew?50:0)));
@@ -625,7 +665,7 @@ function move(from,to){
 function sell(i){
   const t=S.board[i]; if(!t) return;
   const v=sellValue(t); floatText(i,'+'+v+' coin',true); S.board[i]=null; S.coins+=v; sel=-1;
-  SFX.sell(); afterMove({});
+  taskProgress('sell'); SFX.sell(); afterMove({});
 }
 function montajStatus(){
   const idx=[], missing=[];
@@ -650,7 +690,7 @@ function hasPair(){
   return false;
 }
 function checkOver(){
-  if(S.coins>=CRATE||hasPair()) return false;
+  tickFree(); if(S.coins>=CRATE||S.free>0||hasPair()) return false;
   if(S.orders.some(o=>S.board.some(t=>t&&key(t)===key(o)))) return false;
   return S.board.reduce((a,t)=>a+(t?sellValue(t):0),0)+S.coins<CRATE;
 }
@@ -686,7 +726,7 @@ function afterMove(anim,noOver){
 }
 function newGame(keepFound){
   const best=S.best, found=keepFound?S.found:{};
-  const lvl=keepFound?(S.level||1):1; S=fresh(); S.best=best; S.found=Object.assign({},found); S.level=lvl; S.started=true; sel=-1;
+  const lvl=keepFound?(S.level||1):1, tasks=S.tasks; S=fresh(); S.tasks=tasks; S.best=best; S.found=Object.assign({},found); S.level=lvl; S.started=true; sel=-1;
   const e=empties().sort(()=>Math.random()-.5);
   const lv=S.level||1; ['fork','fork','shock','shock','brake','tire','bike'].concat(lv>=2?['bar','wheel']:[],lv>=3?['drive','helmet']:[]).forEach((c,j)=>{ const t={c,l:1}; S.board[e[j]]=t; discover(t); });
   ensureOrders();
@@ -767,6 +807,9 @@ $('crate').onclick=()=>{ audio(); openCrate(); };
 $('sell').onclick=()=>{ if(sel>=0&&S.board[sel]) sell(sel); else toast('Satmak için parçayı buraya sürükle.'); };
 $('goal').onclick=montaj;
 $('garage').onclick=openGarage;
+$('tasksBtn').onclick=openTasks;
+$('taskClose').onclick=()=>$('taskSheet').hidden=true;
+$('taskSheet').addEventListener('click',e=>{ if(e.target.id==='taskSheet') e.target.hidden=true; });
 $('menu').onclick=()=>{ $('menuSub').textContent='Puan '+fmt(S.score)+' · En iyi '+fmt(S.best)+' · '+S.delivered+' sipariş'; $('soundState').textContent=soundOn?'Açık':'Kapalı'; $('menuSheet').hidden=false; };
 $('soundBtn').onclick=()=>{ soundOn=!soundOn; try{localStorage.setItem('dh-ses',soundOn?'1':'0');}catch(e){} $('soundState').textContent=soundOn?'Açık':'Kapalı'; if(soundOn) SFX.move(); };
 $('menuClose').onclick=()=>$('menuSheet').hidden=true;
@@ -775,7 +818,8 @@ $('restart').onclick=()=>{ $('menuSheet').hidden=true;
   showModal({photo:'img/hero.webp',title:'Yeni oyun başlasın mı?',text:'Bu oyundaki parçalar, coin ve puan silinir. Garaj koleksiyonun ve en iyi puanın kalır.',btn:'Yeni oyun',onBtn:()=>{hideModal();newGame(true);},btn2:'Vazgeç'}); };
 $('garageClose').onclick=()=>$('garageSheet').hidden=true;
 ['garageSheet','menuSheet'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target.id===id) e.target.hidden=true; }));
-$('play').onclick=()=>{ audio(); $('start').hidden=true; requestAnimationFrame(fit); if(!S.started||S.over) newGame(true); else { ensureOrders(); render(); setTimeout(checkLevel,300); } };
+$('play').onclick=()=>{ audio(); $('start').hidden=true; requestAnimationFrame(fit); if(!S.started||S.over) newGame(true); else { ensureOrders(); render(); setTimeout(checkLevel,300); }
+  if(giftNow){ giftNow=false; setTimeout(()=>{ banner({c:'final',l:1},'Hediye'); $('unlockName').textContent='+'+GIFT+' coin'; },500); } };
 $('newGame').onclick=()=>{ audio(); $('start').hidden=true; requestAnimationFrame(fit); newGame(true); };
 
 function showStart(){
@@ -821,7 +865,56 @@ function hideModal(){ $('modal').hidden=true; }
 
 CHAINS.forEach(c=>c.items.forEach(it=>{ const im=new Image(); im.src='img/'+it[1]+'.webp'; }));
 ['final','hero'].forEach(n=>{ const im=new Image(); im.src='img/'+n+'.webp'; });
-ensureOrders(); fit(); render(); showStart();
+// ---- bedava kasa ----
+function tickFree(){
+  if(S.free>=FREE_MAX){ S.freeTs=Date.now(); return; }
+  const n=Math.floor((Date.now()-S.freeTs)/(FREE_EVERY*1000));
+  if(n>0){ S.free=Math.min(FREE_MAX,S.free+n); S.freeTs+=n*FREE_EVERY*1000; if(S.free>=FREE_MAX) S.freeTs=Date.now(); }
+}
+function renderCrate(){
+  tickFree();
+  const left=Math.max(0,FREE_EVERY-Math.floor((Date.now()-S.freeTs)/1000));
+  const mmss=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  $('crateCost').textContent=S.free>0?'Bedava · '+S.free:CRATE+' coin · '+mmss;
+  $('crate').disabled=S.free<=0&&S.coins<CRATE;
+}
+setInterval(()=>{ if(!S.started) return; const before=S.free; renderCrate(); if(S.free!==before){ save(); if(S.free>before) toast('Bedava kasa hazır'); } },1000);
+let combo=0,lastMerge=0;
+
+// ---- günlük görevler ----
+function today(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function ensureTasks(){
+  if(S.tasks&&S.tasks.day===today()) return;
+  const pool=TASK_POOL.slice().sort(()=>Math.random()-.5).slice(0,3);
+  S.tasks={day:today(),list:pool.map(t=>({type:t.type,n:t.n,reward:t.reward,p:0,claimed:false}))};
+}
+function taskProgress(type){
+  ensureTasks(); S.tasks.list.forEach(t=>{ if(t.type===type&&!t.claimed&&t.p<t.n){ t.p++; if(t.p===t.n) setTimeout(()=>toast('Görev tamam. Ödülünü al.'),300); } });
+}
+function claimable(){ ensureTasks(); return S.tasks.list.filter(t=>t.p>=t.n&&!t.claimed).length; }
+function renderTaskBtn(){
+  ensureTasks(); const c=claimable(), done=S.tasks.list.filter(t=>t.claimed).length;
+  $('tasksBtn').classList.toggle('ready',c>0);
+  $('taskCount').textContent=c>0?c+' ödül':done+'/3';
+}
+function openTasks(){
+  ensureTasks(); const L=$('taskList'); L.innerHTML='';
+  S.tasks.list.forEach(t=>{
+    const def=TASK_POOL.find(d=>d.type===t.type), ok=t.p>=t.n;
+    const d=document.createElement('div'); d.className='task'+(t.claimed?' done':'');
+    d.innerHTML='<div class="tx"><div class="t1">'+def.text(t.n)+'</div><div class="t2">'+coinSvg+'+'+t.reward+' coin · '+Math.min(t.p,t.n)+'/'+t.n+'</div><div class="pb"><b style="width:'+(Math.min(t.p,t.n)/t.n*100)+'%"></b></div></div>';
+    const b=document.createElement('button'); b.className='claim'; b.textContent=t.claimed?'Alındı':'Al'; b.disabled=!ok||t.claimed;
+    b.onclick=()=>{ t.claimed=true; S.coins+=t.reward; SFX.order(); buzz([15,30,15]); save(); render(); openTasks(); toast('+'+t.reward+' coin'); };
+    d.appendChild(b); L.appendChild(d);
+  });
+  $('taskSub').textContent='Her gün yenilenir. Bugün '+S.tasks.list.filter(t=>t.claimed).length+'/3 tamamlandı.';
+  $('taskSheet').hidden=false;
+}
+
+// eski kayda bir kerelik hediye coin
+let giftNow=false;
+if(S.started&&!S.gift2){ S.coins+=GIFT; S.gift2=true; giftNow=true; save(); }
+ensureTasks(); ensureOrders(); fit(); render(); showStart();
 })();
 </script>
 </body>
