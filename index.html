@@ -35,9 +35,13 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pill{height:36px;border-radius:18px;background:var(--raise);display:flex;align-items:center;gap:6px;padding:0 12px 0 10px;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .pill svg{color:var(--gold)}
 .pill.sc svg{color:var(--blue2)}
-.pill.bump{animation:bump .3s ease}
+.pill.bump,.btn.bump{animation:bump .3s ease}
 @keyframes bump{50%{transform:scale(1.12)}}
-.iconbtn{width:36px;height:36px;border-radius:18px;background:var(--raise);display:grid;place-items:center;flex:none}
+.iconbtn{width:36px;height:36px;border-radius:18px;background:var(--raise);display:grid;place-items:center;flex:none;position:relative}
+.iconbtn .dot{position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:5px;background:var(--gold)}
+.top .sp{flex:1}
+@media (max-width:429px){ .top .brand{display:none} }
+@media (min-width:430px){ .top .sp{display:none} }
 
 /* siparişler */
 .orders{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -59,7 +63,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* montaj hedefi */
 .goal{flex:none;background:var(--panel);border-radius:16px;padding:8px 10px;display:flex;align-items:center;gap:10px;width:100%;transition:background .2s}
 .goal .slots{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:6px;flex:1}
-.goal .slots.two{grid-template-columns:repeat(var(--n,5),minmax(0,40px));justify-content:start}
+.goal .slots.two{grid-template-columns:repeat(var(--n,5),minmax(0,40px));justify-content:start;gap:4px}
+.goal.many .gt{width:60px}
 .slot{aspect-ratio:1;border-radius:10px;background:var(--cell);position:relative;overflow:hidden}
 .slot img{width:100%;height:100%;object-fit:contain;padding:4%;filter:brightness(0) invert(1);opacity:.1}
 .slot.has{background:#fff}
@@ -115,7 +120,87 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .info .more{height:36px;padding:0 12px;border-radius:18px;background:var(--raise);font-size:13px;font-weight:600;flex:none}
 
 /* aksiyonlar */
-.actions{flex:none;display:grid;grid-template-columns:1fr 1.6fr 1fr 1fr;gap:6px}
+.actions{flex:none;display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr;gap:6px}
+.actions .btn{font-size:14px;padding:0 2px}
+.actions .btn.primary{font-size:16px}
+.actions .btn small{white-space:nowrap}
+.slot .cnt{position:absolute;right:2px;top:2px;min-width:14px;height:14px;border-radius:7px;background:var(--blue);color:#fff;font-size:10px;font-weight:700;line-height:14px;text-align:center;padding:0 3px}
+.flyer{position:fixed;z-index:52;pointer-events:none;background:#fff;overflow:hidden;border-radius:12px;transition:all .45s cubic-bezier(.5,0,.6,1)}
+.flyer img{width:100%;height:100%;object-fit:contain;padding:5%}
+/* sekmeler ve listeler */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#1c1c1c;border-radius:12px;padding:4px;margin:0 0 14px}
+.tabs button{height:36px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);text-align:center}
+.tabs button.on{background:#333;color:#fff}
+.lrow{display:flex;align-items:center;gap:12px;background:var(--raise);border-radius:14px;padding:10px;margin-bottom:8px}
+.lrow .th{width:56px;height:56px;border-radius:10px;background:#000 center/cover no-repeat;flex:none;display:grid;place-items:center;font-weight:800;font-size:18px}
+.lrow .th svg{width:44px;height:44px}
+.lrow .tx{flex:1;min-width:0}
+.lrow .t1{font-size:15px;font-weight:600}
+.lrow .t2{font-size:13px;color:var(--muted);margin-top:2px}
+.lrow .t2 b{color:#fff;font-weight:600}
+.lrow .t2.g{color:var(--gold)}
+.lrow .act{height:40px;padding:0 14px;border-radius:12px;background:var(--blue);font-weight:700;font-size:14px;flex:none;white-space:nowrap}
+.lrow .act[disabled]{background:#2a2a2a;color:#777}
+.lrow.dim{opacity:.45}
+.dots{display:flex;gap:3px;margin-top:6px}
+.dots i{width:16px;height:4px;border-radius:2px;background:#333}
+.dots i.on{background:var(--blue2)}
+.bank{display:flex;align-items:center;gap:12px;background:#0c2466;border-radius:14px;padding:12px;margin-bottom:14px}
+.bank .tx{flex:1}
+.bank .t1{font-size:22px;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:6px}
+.bank .t1 svg{width:22px;height:22px}
+.bank .t2{font-size:13px;color:#c9d6ff}
+.bank .act{height:44px;padding:0 18px;border-radius:12px;background:var(--blue);font-weight:700;font-size:15px}
+.bank .act[disabled]{background:#1d2c55;color:#7f8fbf}
+.h3{margin:4px 0 10px;font-size:15px;font-weight:600;color:#ddd}
+/* sandıklar */
+.chests{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.chest{background:var(--raise);border-radius:14px;padding:10px 4px;text-align:center;min-width:0}
+.chest svg{width:100%;max-width:60px;height:auto;display:block;margin:0 auto 6px}
+.chest b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chest small{display:block;font-size:12px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.chest.empty b{color:#555}
+.chest.ready{background:#0c2466}
+.chest.ready small{color:var(--gold)}
+.chest.run small{color:#fff}
+.note{font-size:13px;color:var(--muted);line-height:1.4;margin:0 0 14px}
+/* açılış ve yarış kartı */
+.ov{position:fixed;inset:0;z-index:86;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;padding:20px;animation:fade .2s}
+.ov .card{width:100%;max-width:380px;text-align:center;animation:zoom .3s cubic-bezier(.3,1.4,.6,1)}
+.ov .kick{font-size:13px;font-weight:700;color:var(--blue2);margin-bottom:10px}
+.ov h2{margin:10px 0 4px;font-size:26px;letter-spacing:-.5px;line-height:1.1}
+.ov .sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+.ov .btns{display:grid;gap:8px}
+.ov .btns.two{grid-template-columns:1fr 1fr}
+.ov .btn{height:52px}
+.bigchest{width:min(52vw,190px);margin:0 auto;display:block}
+.bigchest.shake{animation:shake .7s ease-in-out}
+@keyframes shake{0%,100%{transform:none}15%{transform:rotate(-7deg) scale(1.04)}30%{transform:rotate(7deg) scale(1.08)}45%{transform:rotate(-6deg) scale(1.1)}60%{transform:rotate(6deg) scale(1.12)}80%{transform:scale(1.2)}}
+.loot{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}
+.loot div{aspect-ratio:1;border-radius:12px;background:#fff;position:relative;overflow:hidden;animation:spawn .3s ease-out backwards}
+.loot img{width:100%;height:100%;object-fit:contain;padding:6%}
+.loot .lv{right:3px;bottom:3px;height:18px;min-width:18px;line-height:18px;font-size:11px;padding:0 5px}
+.loot .cn{background:var(--raise);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--gold)}
+.loot .cn svg{width:22px;height:22px;margin-bottom:2px}
+.loot .cn.k{color:#fff}
+.lanes{display:grid;gap:8px;margin:16px 0 18px;text-align:left}
+.lane{display:grid;grid-template-columns:76px 1fr 22px;align-items:center;gap:8px;font-size:13px;color:#aaa}
+.lane span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane.me{color:#fff;font-weight:700}
+.lane .tr{height:12px;border-radius:6px;background:#1c1c1c;overflow:hidden}
+.lane .tr b{display:block;height:100%;width:0;background:#4a4a4a;border-radius:6px}
+.lane.me .tr b{background:var(--blue2)}
+.lane i{font-style:normal;text-align:right;font-weight:700}
+.place{font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1;margin:6px 0 0}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 18px}
+.day{background:var(--raise);border-radius:14px;padding:8px 4px;min-width:0}
+.day small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.day .rw{height:40px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:15px}
+.day .rw svg{width:40px;height:40px}
+.day.past{opacity:.35}
+.day.now{background:var(--blue)}
+.day.now small{color:#d6e1ff}
+.day.last{grid-column:span 1}
 .btn.ready{background:#0c2466}
 .btn.ready small{color:var(--gold)}
 .task{display:flex;align-items:center;gap:12px;background:var(--raise);border-radius:14px;padding:12px;margin-bottom:8px}
@@ -242,6 +327,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.5 10h3.5a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3H15"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17M11 6h10M11 12h10M11 18h10"/></symbol>
 </svg>
 
 <div id="app">
@@ -249,6 +335,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="brand">Gravity <span>Garage</span></div>
     <div class="pill" id="coinPill" aria-label="Coin"><svg class="i"><use href="#i-coin"/></svg><span id="coins">0</span></div>
     <div class="pill sc" id="scorePill" aria-label="Puan"><svg class="i"><use href="#i-trophy"/></svg><span id="score">0</span></div>
+    <div class="sp"></div>
+    <button class="iconbtn" id="tasksBtn" aria-label="Görevler"><svg class="i"><use href="#i-list"/></svg><span class="dot" id="taskDot" hidden></span></button>
     <button class="iconbtn" id="menu" aria-label="Menü"><svg class="i"><use href="#i-menu"/></svg></button>
   </div>
 
@@ -266,8 +354,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
   <div class="actions">
     <button class="btn" id="sell" aria-label="Sat">Sat<small id="sellVal">sürükle</small></button>
+    <button class="btn" id="chestBtn">Sandık<small id="chestInfo"></small></button>
     <button class="btn primary" id="crate">Kasa aç<small id="crateCost"></small></button>
-    <button class="btn" id="tasksBtn">Görev<small id="taskCount"></small></button>
+    <button class="btn" id="raceBtn">Yarış<small id="raceInfo"></small></button>
     <button class="btn" id="garage">Garaj<small id="garageCount"></small></button>
   </div>
 </div>
@@ -281,8 +370,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="steps">
       <div class="step"><b>1</b>Kasa aç, garajına parça gelsin</div>
       <div class="step"><b>2</b>İki aynı parçayı üst üste sürükle: 2 Fox 38 → Fox 40</div>
-      <div class="step"><b>3</b>Sipariş ve günlük görevlerle coin kazan, bedava kasaları kaçırma</div>
-      <div class="step"><b>4</b>Son seviye parçaları topla, montajla. Seviye atladıkça yeni parçalar açılır</div>
+      <div class="step"><b>3</b>Son seviye parçalar montaj rafına gider. Hepsi tamamlanınca bisikletini kur</div>
+      <div class="step"><b>4</b>Bisikletinle yarışa gir, sandık kazan, garajını yükselt</div>
     </div>
     <button class="btn primary wide" id="play">Başla</button>
     <button class="btn wide" id="newGame" hidden>Yeni oyun</button>
@@ -295,11 +384,34 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="grab"></div>
     <h2>Garaj</h2>
     <p class="sub" id="garageSub"></p>
-    <div class="prog"><b id="garageProg"></b></div>
+    <div class="tabs" id="gTabs"><button data-t="bikes">Bisikletler</button><button data-t="ups">Yükseltme</button><button data-t="col">Koleksiyon</button></div>
     <div id="garageList"></div>
     <button class="btn wide" id="garageClose">Kapat</button>
   </div>
 </div>
+
+<div class="sheet" id="chestSheet" hidden>
+  <div class="body">
+    <div class="grab"></div>
+    <h2>Sandıklar</h2>
+    <p class="sub" id="chestSub"></p>
+    <div class="chests" id="chestSlots"></div>
+    <p class="note">Sandıklar siparişten, yarıştan, montajdan ve günlük ödülden gelir. Aynı anda bir sandık açılır. Çıkan parçalar bekler, Kasa aç ile bedava tahtaya gelir.</p>
+    <button class="btn wide" id="chestClose">Kapat</button>
+  </div>
+</div>
+
+<div class="sheet" id="raceSheet" hidden>
+  <div class="body">
+    <div class="grab"></div>
+    <h2 id="raceTitle">Yarış</h2>
+    <p class="sub" id="raceSub"></p>
+    <div id="raceList"></div>
+    <button class="btn wide" id="raceClose">Kapat</button>
+  </div>
+</div>
+
+<div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 
 <div class="sheet" id="taskSheet" hidden>
   <div class="body">
@@ -307,6 +419,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <h2>Günlük görevler</h2>
     <p class="sub" id="taskSub">Her gün yenilenir.</p>
     <div id="taskList"></div>
+    <div class="h3" style="margin-top:18px">Başarımlar</div>
+    <div id="achList"></div>
     <button class="btn wide" id="taskClose">Kapat</button>
   </div>
 </div>
@@ -318,6 +432,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <p class="sub" id="menuSub"></p>
     <button class="menuitem" id="soundBtn">Ses <span id="soundState"></span></button>
     <button class="menuitem" id="howTo">Nasıl oynanır</button>
+    <button class="menuitem" id="dailyBtn">Günlük ödül <span id="dailyState"></span></button>
     <button class="menuitem" id="restart">Yeni oyun</button>
     <button class="btn wide" id="menuClose">Kapat</button>
   </div>
@@ -378,12 +493,20 @@ const CHAINS=[
     ['Shimano GR400','pedal1'],['Race Face Chester','pedal2'],['DMR Vault','pedal3'],['Crankbrothers Mallet DH','pedal4']]},
   {id:'goggle', name:'Gözlük', lvl:4, items:[
     ['100% Strata 2','goggle1'],['100% Accuri 2','goggle2'],['100% Racecraft 2','goggle3'],['Oakley Airbrake','goggle4']]},
+  {id:'saddle', name:'Sele', lvl:5, items:[
+    ['WTB Volt','sele1'],['Ergon SM Enduro','sele2'],['SDG Bel-Air 3.0','sele3'],['Chromag Trailmaster','sele4']]},
+  {id:'shoe', name:'Ayakkabı', lvl:5, items:[
+    ['Ride Concepts Livewire','shoe1'],['Five Ten Freerider','shoe2'],['Five Ten Freerider Pro','shoe3'],['Five Ten Trailcross XT','shoe4']]},
+  {id:'rotor', name:'Disk', lvl:6, items:[
+    ['Shimano RT56','rotor1'],['SRAM Centerline','rotor2'],['Shimano RT86 Ice-Tech','rotor3'],['SRAM HS2','rotor4']]},
+  {id:'glove', name:'Eldiven', lvl:6, items:[
+    ['Fox Dirtpaw','glove1'],['Troy Lee Air','glove2'],['100% Ridefit','glove3'],['Fox Flexair Pro','glove4']]},
 ];
 CHAINS.forEach(c=>c.lvl=c.lvl||1);
-const LEVEL_AT={2:14,3:26,4:34}; // bu kadar parça bulununca seviye atlanır
+const LEVEL_AT={2:14,3:26,4:34,5:43,6:52}; // bu kadar parça bulununca seviye atlanır
 const FINAL={name:'Yarışa hazır DH bisikleti',img:'final'};
 const COLS=5, ROWS=6, N=COLS*ROWS;
-const CRATE=3, START_COINS=150, FREE_EVERY=90, FREE_MAX=3, GIFT=150;
+const CRATE=3, START_COINS=150, GIFT=150;
 const SAVE='dh-birlestir-v1';
 const TOTAL=CHAINS.reduce((a,c)=>a+c.items.length,0)+1;
 const ORDER_COINS=[0,0,12,26,50,90];
@@ -394,6 +517,45 @@ const TASK_POOL=[
   {type:'top',text:()=>'Bir zincirde son seviyeye ulaş',n:1,reward:60},
   {type:'sell',text:n=>n+' parça sat',n:4,reward:25},
   {type:'combo',text:n=>n+' kez kombo yap',n:3,reward:45},
+];
+
+// sandıklar
+const CHEST={
+  bronze:{name:'Bronz',color:'#c47a3c',dur:60,coins:[20,35],parts:3,lv:[1,2],sell:15},
+  silver:{name:'Gümüş',color:'#b9c2cf',dur:300,coins:[50,80],parts:4,lv:[1,3],sell:40},
+  gold:{name:'Altın',color:'#ffc533',dur:1200,coins:[120,180],parts:5,lv:[2,3],sell:100},
+  epic:{name:'Efsane',color:'#2a63ff',dur:3600,coins:[300,420],parts:6,lv:[2,4],top:1,sell:250},
+};
+const SLOTS=4;
+// garaj yükseltmeleri (kalıcı)
+const UPS=[
+  {id:'speed',name:'Bedava kasa hızı',max:4,cost:[150,400,900,2000],desc:l=>'Her '+[90,75,60,45,30][l]+' saniyede bir bedava kasa'},
+  {id:'cap',name:'Bedava kasa yeri',max:3,cost:[200,600,1500],desc:l=>(3+l)+' bedava kasa birikir'},
+  {id:'luck',name:'Kasa kalitesi',max:4,cost:[250,600,1400,3000],desc:l=>'%'+Math.round(12+7*l)+' üst seviye parça şansı'},
+  {id:'order',name:'Sipariş primi',max:4,cost:[200,500,1100,2500],desc:l=>l?'Siparişlerden %'+(l*25)+' fazla coin':'Siparişlerden normal coin'},
+  {id:'chest',name:'Sandık açma hızı',max:4,cost:[300,700,1500,3200],desc:l=>l?'Sandıklar %'+(l*15)+' daha hızlı açılır':'Sandıklar normal hızda açılır'},
+  {id:'shop',name:'Atölye',max:4,cost:[400,900,2000,4000],desc:l=>'Bisiklet geliri %'+(100+l*25)+', '+(4+2*l)+' saat birikir'},
+  {id:'tune',name:'Yarış ayarı',max:6,cost:[300,700,1500,3000,6000,10000],desc:l=>l?'Bütün bisikletlere +'+(l*8)+' güç':'Ek güç yok'},
+];
+const upLv=id=>(S.up&&S.up[id])||0;
+const freeEvery=()=>[90,75,60,45,30][upLv('speed')];
+const freeMax=()=>3+upLv('cap');
+// yarış
+const TRACKS=['Yerel bike park','Maribor','Lourdes','Fort William','Leogang','Val di Sole','Les Gets','Mont-Sainte-Anne'];
+const RIVALS=['Kaan Y.','Leo M.','Sam R.','Noa B.','Theo K.','Eli V.','Arda T.','Max D.','Jules P.','Finn O.','Deniz A.','Luca S.'];
+const REST=15*60*1000;
+const trackDiff=i=>45+i*13+((S.race.season||1)-1)*20;
+const bikePower=b=>b.n*10+upLv('tune')*8;
+// günlük ödül ve başarımlar
+const DAILY=[{c:50},{chest:'bronze'},{c:80},{chest:'silver'},{c:120},{chest:'gold'},{chest:'epic'}];
+const ACH_REW=[{c:40},{chest:'silver'},{chest:'gold'},{chest:'epic'}];
+const ACH=[
+  {id:'merge',text:n=>n+' birleştirme yap',tiers:[50,250,1000,5000]},
+  {id:'order',text:n=>n+' sipariş teslim et',tiers:[10,50,200,800]},
+  {id:'chest',text:n=>n+' sandık aç',tiers:[5,25,100,400]},
+  {id:'build',text:n=>n+' bisiklet kur',tiers:[1,5,20,60]},
+  {id:'win',text:n=>n+' yarış kazan',tiers:[1,10,40,150]},
+  {id:'found',text:n=>n+' farklı parça bul',tiers:[20,40,62]},
 ];
 
 const chainOf=id=>CHAINS.find(c=>c.id===id);
@@ -412,6 +574,20 @@ const coinSvg='<svg class="i"><use href="#i-coin"/></svg>';
 // ---- durum ----
 let S;
 function fresh(){ return {board:Array(N).fill(null),coins:START_COINS,score:0,found:{},best:(S&&S.best)||0,over:false,started:false,orders:[],delivered:0,builds:0,level:1,gift2:true,free:1,freeTs:Date.now(),tasks:null}; }
+// sonradan eklenen alanlar: eski kayıtlar da buradan geçer
+function upgradeSave(j){
+  j.rack=j.rack||{}; j.queue=j.queue||[]; j.chests=j.chests||Array(SLOTS).fill(null);
+  j.bikes=j.bikes||[]; j.up=j.up||{}; j.race=j.race||{season:1,track:0,best:{},cups:0};
+  j.daily=j.daily||{day:'',streak:0}; j.ach=j.ach||{}; j.bank=j.bank||0; j.idleTs=j.idleTs||Date.now();
+  j.stats=j.stats||{merge:0,order:j.delivered||0,crate:0,chest:0,race:0,win:0,build:j.builds||0};
+  // tahtadaki eski bisiklet kartları garaja geçer
+  j.board.forEach((t,i)=>{ if(t&&t.c==='final'){ j.board[i]=null; j.bikes.push(newBike(j,Math.max(5,CHAINS.filter(c=>c.lvl<=(j.level||1)).length))); } });
+  if(j.builds>0&&!j.bikes.length) j.bikes.push(newBike(j,5));
+  // son seviye parçalar montaj rafına
+  j.board.forEach((t,i)=>{ if(t&&chainOf(t.c)&&t.l===chainOf(t.c).items.length){ j.rack[t.c]=(j.rack[t.c]||0)+1; j.board[i]=null; } });
+  return j;
+}
+function newBike(j,n){ const k=(j.bikeNo=(j.bikeNo||0)+1); return {no:k,n,ts:Date.now(),rest:0}; }
 function load(){
   try{
     const j=JSON.parse(localStorage.getItem(SAVE)); if(!j||!Array.isArray(j.board)) return null;
@@ -426,7 +602,7 @@ function load(){
   }catch(e){ return null; }
 }
 function save(){ try{ localStorage.setItem(SAVE,JSON.stringify(S)); }catch(e){} }
-S=load()||fresh();
+S=upgradeSave(load()||fresh());
 let soundOn=true; try{ soundOn=localStorage.getItem('dh-ses')!=='0'; }catch(e){}
 
 // ---- ses ----
@@ -480,7 +656,7 @@ function newOrder(){
   const lvl=Math.min(1+S.delivered/6,2); // ilerledikçe zorlaşır
   const r=Math.random(); let l=r<.55-lvl*.1?2:r<.9-lvl*.05?3:4;
   l=Math.min(l,c.items.length-(c.items.length>4?0:1)); // montaj parçalarını siparişe isteme
-  return {c:c.id,l,coins:ORDER_COINS[l]+Math.floor(Math.random()*3),isNew:true};
+  return {c:c.id,l,coins:Math.round((ORDER_COINS[l]+Math.floor(Math.random()*3))*(1+upLv('order')*.25)),isNew:true};
 }
 function ensureOrders(){ while(S.orders.length<2) S.orders.push(newOrder()); }
 function renderOrders(){
@@ -502,7 +678,8 @@ function deliver(k,fromIdx){
     return;
   }
   const r=cells[i].getBoundingClientRect();
-  S.board[i]=null; S.coins+=o.coins; S.score+=40*o.l*o.l; S.delivered++; taskProgress('order');
+  S.board[i]=null; S.coins+=o.coins; S.score+=40*o.l*o.l; S.delivered++; S.stats.order++; taskProgress('order');
+  if(S.stats.order%3===0) setTimeout(()=>giveChest('bronze','3 sipariş teslim ettin'),500);
   S.orders.splice(k,1,newOrder()); if(sel===i) sel=-1;
   SFX.order(); buzz([15,30,15]);
   floatAt(r.left+r.width/2,r.top+r.height/2,'+'+o.coins+' coin',true);
@@ -536,24 +713,25 @@ function render(anim){
   if(lastCoins!==null&&lastCoins!==S.coins) bump('coinPill');
   if(lastScore!==null&&lastScore!==S.score) bump('scorePill');
   lastCoins=S.coins; lastScore=S.score;
-  renderCrate(); renderTaskBtn();
+  renderCrate(); renderTaskBtn(); renderChestBtn(); renderRaceBtn(); renderGarageBtn();
   const st=sel>=0?S.board[sel]:null;
   $('sellVal').textContent=st?'+'+sellValue(st)+' coin':'sürükle';
-  $('garageCount').textContent=Object.keys(S.found).length+'/'+TOTAL;
   renderOrders(); renderGoal(); renderInfo();
 }
 function bump(id){ const e=$(id); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
 function renderGoal(){
   let ready=0; const act=active(), n=act.length, box=$('slots');
-  box.style.setProperty('--n',n>5?Math.ceil(n/2):n); box.classList.toggle('two',n>5);
+  box.style.setProperty('--n',n>5?Math.ceil(n/2):n); box.classList.toggle('two',n>5); $('goal').classList.toggle('many',n>10);
   if(box.children.length!==n){ box.innerHTML=''; act.forEach(c=>box.appendChild(slotEls[CHAINS.indexOf(c)])); requestAnimationFrame(fit); }
   act.forEach(c=>{
     let best=0; S.board.forEach(t=>{ if(t&&t.c===c.id&&t.l>best) best=t.l; });
-    const m=c.items.length, s=slotEls[CHAINS.indexOf(c)];
+    const m=c.items.length, s=slotEls[CHAINS.indexOf(c)], r=S.rack[c.id]||0;
+    if(r) best=m;
     s.querySelector('img').src=imgOf(c.id,best||m);
     s.classList.toggle('has',best>0);
     s.querySelector('.bar b').style.width=(best/m*100)+'%';
-    if(best===m) ready++;
+    let cn=s.querySelector('.cnt'); if(r>1){ if(!cn){ cn=document.createElement('span'); cn.className='cnt'; s.appendChild(cn); } cn.textContent=r; } else if(cn) cn.remove();
+    if(r>0) ready++;
   });
   $('goal').classList.toggle('ready',ready===n);
   $('goalT').textContent=ready===n?'Montajla':'Montaj';
@@ -562,7 +740,7 @@ function renderGoal(){
 function nextText(t){
   if(t.c==='final') return 'Satarsan <b>+150 coin</b>';
   if(t.l<maxLv(t.c)) return 'İki tanesi → <b>'+chainOf(t.c).items[t.l][0]+'</b>';
-  return '<b>Son seviye</b>, montaja hazır';
+  return '<b>Son seviye</b>, montaj rafına gider';
 }
 function subText(t){ return t.c==='final'?'Ödül':chainOf(t.c).name+' · '+tierName(t)+' · '+t.l+'/'+maxLv(t.c); }
 function renderInfo(){
@@ -626,17 +804,22 @@ function empties(){ const a=[]; S.board.forEach((t,i)=>{ if(!t) a.push(i); }); r
 function openCrate(){
   if(S.over) return;
   tickFree();
-  if(S.free<=0&&S.coins<CRATE){ SFX.nope(); toast('Coin yetmiyor. Bedava kasayı bekle, görev yap ya da sat.'); return; }
-  const e=empties(); if(!e.length){ SFX.nope(); toast('Garaj dolu. Birleştir, sat ya da teslim et.'); return; }
+  const e=empties(); if(!e.length){ SFX.nope(); toast('Tahta dolu. Birleştir, sat ya da teslim et.'); return; }
   const i=e[Math.floor(Math.random()*e.length)];
+  if(S.queue.length){ // sandıktan bekleyen parça bedava gelir
+    const t=S.queue.shift(); S.board[i]=t; S.stats.crate++; taskProgress('crate'); SFX.crate();
+    if(discover(t)) banner(t); sel=-1; afterMove({[i]:'spawn'}); return;
+  }
+  if(S.free<=0&&S.coins<CRATE){ SFX.nope(); toast('Coin yetmiyor. Bedava kasayı bekle, görev yap ya da sat.'); return; }
   // siparişlerin istediği zincirlere biraz daha sık parça gelsin
   const want=S.orders.map(o=>o.c);
   const lone=[]; const cnt={}; S.board.forEach(t=>{ if(t&&t.l===1) cnt[t.c]=(cnt[t.c]||0)+1; }); for(const c in cnt) if(cnt[c]%2===1) lone.push(c);
   const r=Math.random();
   const pick=r<.3&&lone.length?pickOne(lone):r<.55&&want.length?pickOne(want):pickOne(active()).id;
-  const t={c:pick,l:Math.random()<0.12?2:1}; S.board[i]=t;
-  if(S.free>0){ if(S.free===FREE_MAX) S.freeTs=Date.now(); S.free--; } else S.coins-=CRATE;
-  taskProgress('crate');
+  const lk=upLv('luck'), rr=Math.random(), cm=chainOf(pick).items.length;
+  const t={c:pick,l:Math.min(cm-1,rr<.025*lk?3:rr<.12+.07*lk?2:1)}; S.board[i]=t;
+  if(S.free>0){ if(S.free===freeMax()) S.freeTs=Date.now(); S.free--; } else S.coins-=CRATE;
+  S.stats.crate++; taskProgress('crate');
   SFX.crate();
   if(discover(t)) banner(t);
   sel=-1; afterMove({[i]:'spawn'});
@@ -650,7 +833,7 @@ function merge(from,to){
   const isNew=discover(nt); if(isNew) S.score+=50;
   const nowT=Date.now(); combo=(nowT-lastMerge<2600)?combo+1:1; lastMerge=nowT;
   if(combo>=2){ S.coins+=combo; setTimeout(()=>floatText(to,'Kombo x'+combo+' +'+combo+' coin',true),180); if(combo===2) taskProgress('combo'); }
-  taskProgress('merge'); if(nt.l===maxLv(nt.c)) taskProgress('top');
+  S.stats.merge++; taskProgress('merge'); if(nt.l===maxLv(nt.c)){ taskProgress('top'); rackLater(to); }
   SFX.merge(nt.l); buzz(nt.l===maxLv(nt.c)?[20,40,30]:15);
   sel=to; afterMove({[to]:'pop'});
   burst(to); floatText(to,'+'+(gain+(isNew?50:0)));
@@ -668,21 +851,41 @@ function sell(i){
   taskProgress('sell'); SFX.sell(); afterMove({});
 }
 function montajStatus(){
-  const idx=[], missing=[];
-  active().forEach(c=>{ const k=c.id+':'+c.items.length; const i=S.board.findIndex(t=>t&&key(t)===k); if(i>=0) idx.push(i); else missing.push(c.items[c.items.length-1][0]); });
-  return {have:idx.length,idx,missing};
+  const have=[], missing=[];
+  active().forEach(c=>{ if((S.rack[c.id]||0)>0) have.push(c); else missing.push(c.items[c.items.length-1][0]); });
+  return {have:have.length,chains:have,missing};
 }
 function montaj(){
   const m=montajStatus();
-  if(m.missing.length){ SFX.nope(); toast('Eksik: '+m.missing.join(', ')); return; }
+  if(m.missing.length){ SFX.nope(); toast(m.missing.length<=3?'Eksik: '+m.missing.join(', '):m.missing.length+' parça eksik. Son seviyeleri birleştir.'); return; }
   const n=m.have, pts=5000+1500*(n-5), cn=200+60*(n-5);
-  const names=m.idx.map(i=>itemName(S.board[i]));
-  m.idx.forEach(i=>S.board[i]=null);
-  const at=m.idx[0]; S.board[at]={c:'final',l:1};
-  discover(S.board[at]); S.score+=pts; S.coins+=cn; S.builds++; sel=at;
+  m.chains.forEach(c=>S.rack[c.id]--);
+  discover({c:'final',l:1}); S.score+=pts; S.coins+=cn; S.builds++; S.stats.build++;
+  const b=newBike(S,n); S.bikes.push(b);
   SFX.montaj(); buzz([30,60,30,60,80]);
-  afterMove({[at]:'pop'},true); burst(at);
-  showModal({photo:'img/final.webp',title:S.builds>1?S.builds+'. bisiklet hazır':'Yarışa hazırsın',text:names.slice(0,-1).join(', ')+' ve '+names[names.length-1]+' tek bisiklette buluştu. +'+fmt(pts)+' puan ve +'+cn+' coin kazandın.',btn:'Bir tane daha kur',onBtn:hideModal});
+  afterMove({},true);
+  showModal({photo:'img/final.webp',title:'DH bisikleti #'+b.no+' hazır',text:n+' son seviye parça tek bisiklette buluştu. +'+fmt(pts)+' puan, +'+cn+' coin ve altın sandık kazandın. Bisikletin garajda saatte coin kazandırır ve yarışa girer.',btn:'Yarışa git',onBtn:()=>{hideModal();openRace();},btn2:'Sonra'});
+  giveChest('gold',null,true);
+}
+// son seviye parça montaj rafına uçar
+function rackLater(i){
+  setTimeout(()=>{
+    if(drag&&drag.i===i) return rackLater(i);
+    const t=S.board[i]; if(!t||!chainOf(t.c)||t.l!==maxLv(t.c)) return sweepTop();
+    flyToRack(i);
+  },750);
+}
+function sweepTop(){ S.board.forEach((t,i)=>{ if(t&&chainOf(t.c)&&t.l===maxLv(t.c)) flyToRack(i); }); }
+function flyToRack(i){
+  const t=S.board[i]; if(!t) return;
+  const ci=CHAINS.findIndex(c=>c.id===t.c), slot=slotEls[ci];
+  const a=cells[i].getBoundingClientRect(), b=slot&&slot.offsetParent?slot.getBoundingClientRect():$('goal').getBoundingClientRect();
+  const f=document.createElement('div'); f.className='flyer'; f.innerHTML='<img alt="" src="'+itemImg(t)+'">';
+  Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'}); document.body.appendChild(f);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(f.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',opacity:.6})));
+  S.board[i]=null; S.rack[t.c]=(S.rack[t.c]||0)+1; if(sel===i) sel=-1;
+  setTimeout(()=>{ f.remove(); render(); save(); const m=montajStatus(); if(!m.missing.length) toast('Montaj hazır. Yukarıdaki şeride dokun.'); },470);
+  save();
 }
 function hasPair(){
   const seen={};
@@ -690,7 +893,7 @@ function hasPair(){
   return false;
 }
 function checkOver(){
-  tickFree(); if(S.coins>=CRATE||S.free>0||hasPair()) return false;
+  tickFree(); if(S.coins>=CRATE||S.free>0||S.queue.length||hasPair()) return false;
   if(S.orders.some(o=>S.board.some(t=>t&&key(t)===key(o)))) return false;
   return S.board.reduce((a,t)=>a+(t?sellValue(t):0),0)+S.coins<CRATE;
 }
@@ -699,7 +902,7 @@ function checkLevel(){
   S.level=nx; const nw=CHAINS.filter(c=>c.lvl===nx);
   // yeni zincirlerden birer giriş parçası hediye
   nw.forEach(c=>{ const e=empties(); if(e.length){ const t={c:c.id,l:1}; S.board[pickOne(e)]=t; discover(t); } });
-  save(); render(); setTimeout(()=>showLevelUp(nx,nw),350);
+  save(); render(); setTimeout(()=>showLevelUp(nx,nw),350); setTimeout(()=>giveChest('silver',null,true),400);
   return true;
 }
 function showLevelUp(lv,nw){
@@ -707,7 +910,7 @@ function showLevelUp(lv,nw){
   const big=$('rBig'); big.className='big'; $('rImg').src=imgOf(nw[0].id,nw[0].items.length); $('rLv').hidden=true;
   $('rName').textContent='Yeni parçalar açıldı';
   $('rSub').textContent=nw.map(c=>c.name).join(' ve ')+' artık kasadan geliyor.';
-  $('rNext').innerHTML='Montaj artık <b>'+active().length+' parça</b> istiyor, ödülü de büyüdü.';
+  $('rNext').innerHTML='Montaj artık <b>'+active().length+' parça</b> istiyor, ödülü de büyüdü. Bir de gümüş sandık kazandın.';
   const cr=$('rChain'); cr.hidden=false; cr.innerHTML='';
   nw.forEach(c=>c.items.forEach((it,j)=>{ const d=document.createElement('div'); d.className=j===0?'cur':''; d.innerHTML='<img alt="" src="img/'+it[1]+'.webp">'; cr.appendChild(d); }));
   cr.style.flexWrap='wrap'; cr.style.maxWidth='190px'; cr.style.margin='0 auto 18px';
@@ -721,16 +924,17 @@ function afterMove(anim,noOver){
   if(checkLevel()) return;
   if(!noOver&&checkOver()){
     S.over=true; save();
-    setTimeout(()=>showModal({photo:'img/hero.webp',title:'Pist bitti',text:'Puanın '+fmt(S.score)+'. En iyi puanın '+fmt(S.best)+'. '+S.delivered+' sipariş teslim ettin.',btn:'Yeni oyun',onBtn:()=>{hideModal();newGame(true);}}),450);
+    setTimeout(()=>showModal({photo:'img/hero.webp',title:'Pist bitti',text:'Puanın '+fmt(S.score)+'. En iyi puanın '+fmt(S.best)+'. '+S.delivered+' sipariş teslim ettin.',btn:'Yeni oyun',onBtn:()=>{hideModal();newGame();}}),450);
   }
 }
-function newGame(keepFound){
-  const best=S.best, found=keepFound?S.found:{};
-  const lvl=keepFound?(S.level||1):1, tasks=S.tasks; S=fresh(); S.tasks=tasks; S.best=best; S.found=Object.assign({},found); S.level=lvl; S.started=true; sel=-1;
+function newGame(){
+  // tahta, puan ve siparişler sıfırlanır; koleksiyon, raf, sandık, bisiklet ve yükseltmeler kalır
+  S.board=Array(N).fill(null); S.score=0; S.orders=[]; S.over=false; S.started=true; S.delivered=0; S.coins=Math.max(S.coins,START_COINS); sel=-1;
   const e=empties().sort(()=>Math.random()-.5);
-  const lv=S.level||1; ['fork','fork','shock','shock','brake','tire','bike'].concat(lv>=2?['bar','wheel']:[],lv>=3?['drive','helmet']:[]).forEach((c,j)=>{ const t={c,l:1}; S.board[e[j]]=t; discover(t); });
+  const start=['fork','fork','shock','shock'].concat(active().map(c=>c.id)).slice(0,14);
+  start.forEach((c,j)=>{ const t={c,l:1}; S.board[e[j]]=t; discover(t); });
   ensureOrders();
-  const a={}; e.slice(0,11).forEach(i=>a[i]='spawn');
+  const a={}; e.slice(0,start.length).forEach(i=>a[i]='spawn');
   render(a); save();
 }
 
@@ -806,21 +1010,27 @@ document.addEventListener('dblclick',e=>e.preventDefault());
 $('crate').onclick=()=>{ audio(); openCrate(); };
 $('sell').onclick=()=>{ if(sel>=0&&S.board[sel]) sell(sel); else toast('Satmak için parçayı buraya sürükle.'); };
 $('goal').onclick=montaj;
-$('garage').onclick=openGarage;
+$('garage').onclick=()=>openGarage();
+$('chestBtn').onclick=openChests;
+$('raceBtn').onclick=openRace;
+$('chestClose').onclick=()=>$('chestSheet').hidden=true;
+$('raceClose').onclick=()=>$('raceSheet').hidden=true;
+$('dailyBtn').onclick=()=>{ $('menuSheet').hidden=true; showDaily(); };
 $('tasksBtn').onclick=openTasks;
 $('taskClose').onclick=()=>$('taskSheet').hidden=true;
 $('taskSheet').addEventListener('click',e=>{ if(e.target.id==='taskSheet') e.target.hidden=true; });
-$('menu').onclick=()=>{ $('menuSub').textContent='Puan '+fmt(S.score)+' · En iyi '+fmt(S.best)+' · '+S.delivered+' sipariş'; $('soundState').textContent=soundOn?'Açık':'Kapalı'; $('menuSheet').hidden=false; };
+$('menu').onclick=()=>{ $('menuSub').textContent='Puan '+fmt(S.score)+' · En iyi '+fmt(S.best)+' · '+S.delivered+' sipariş'; $('soundState').textContent=soundOn?'Açık':'Kapalı'; $('dailyState').textContent=dailyAvail()?'Hazır':'Alındı'; $('menuSheet').hidden=false; };
 $('soundBtn').onclick=()=>{ soundOn=!soundOn; try{localStorage.setItem('dh-ses',soundOn?'1':'0');}catch(e){} $('soundState').textContent=soundOn?'Açık':'Kapalı'; if(soundOn) SFX.move(); };
 $('menuClose').onclick=()=>$('menuSheet').hidden=true;
 $('howTo').onclick=()=>{ $('menuSheet').hidden=true; showStart(); };
 $('restart').onclick=()=>{ $('menuSheet').hidden=true;
-  showModal({photo:'img/hero.webp',title:'Yeni oyun başlasın mı?',text:'Bu oyundaki parçalar, coin ve puan silinir. Garaj koleksiyonun ve en iyi puanın kalır.',btn:'Yeni oyun',onBtn:()=>{hideModal();newGame(true);},btn2:'Vazgeç'}); };
+  showModal({photo:'img/hero.webp',title:'Yeni oyun başlasın mı?',text:'Tahtadaki parçalar ve puan silinir. Coin, koleksiyon, montaj rafı, sandıklar, bisikletler ve yükseltmeler kalır.',btn:'Yeni oyun',onBtn:()=>{hideModal();newGame();},btn2:'Vazgeç'}); };
 $('garageClose').onclick=()=>$('garageSheet').hidden=true;
-['garageSheet','menuSheet'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target.id===id) e.target.hidden=true; }));
-$('play').onclick=()=>{ audio(); $('start').hidden=true; requestAnimationFrame(fit); if(!S.started||S.over) newGame(true); else { ensureOrders(); render(); setTimeout(checkLevel,300); }
-  if(giftNow){ giftNow=false; setTimeout(()=>{ banner({c:'final',l:1},'Hediye'); $('unlockName').textContent='+'+GIFT+' coin'; },500); } };
-$('newGame').onclick=()=>{ audio(); $('start').hidden=true; requestAnimationFrame(fit); newGame(true); };
+['garageSheet','menuSheet','chestSheet','raceSheet'].forEach(id=>$(id).addEventListener('click',e=>{ if(e.target.id===id) e.target.hidden=true; }));
+$('play').onclick=()=>{ audio(); $('start').hidden=true; requestAnimationFrame(fit); if(!S.started||S.over) newGame(); else { ensureOrders(); render(); setTimeout(checkLevel,300); }
+  if(giftNow){ giftNow=false; setTimeout(()=>{ banner({c:'final',l:1},'Hediye'); $('unlockName').textContent='+'+GIFT+' coin'; },500); }
+  setTimeout(maybeDaily,700); };
+$('newGame').onclick=()=>{ audio(); $('start').hidden=true; requestAnimationFrame(fit); newGame(); setTimeout(maybeDaily,600); };
 
 function showStart(){
   const going=S.started&&!S.over;
@@ -828,19 +1038,69 @@ function showStart(){
   $('best').textContent=S.best?'En iyi puanın '+fmt(S.best):'';
   $('start').hidden=false;
 }
-function openGarage(){
-  const n=Object.keys(S.found).length;
-  const nx=(S.level||1)+1;
-  $('garageSub').textContent='Seviye '+(S.level||1)+' · '+n+' / '+TOTAL+' parça bulundu.'+(LEVEL_AT[nx]?' Seviye '+nx+' için '+Math.max(0,LEVEL_AT[nx]-n)+' parça daha bul.':'');
-  $('garageProg').style.width=(n/TOTAL*100)+'%';
+// ---- garaj ----
+let gTab='bikes';
+function openGarage(tab){
+  if(tab) gTab=tab;
+  const n=Object.keys(S.found).length, nx=(S.level||1)+1;
+  $('garageSub').textContent='Seviye '+(S.level||1)+' · '+n+'/'+TOTAL+' parça'+(LEVEL_AT[nx]?' · Seviye '+nx+' için '+Math.max(0,LEVEL_AT[nx]-n)+' parça daha':'');
+  document.querySelectorAll('#gTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===gTab));
   const list=$('garageList'); list.innerHTML='';
+  if(gTab==='bikes') renderBikes(list); else if(gTab==='ups') renderUps(list); else renderCollection(list);
+  $('garageSheet').hidden=false;
+}
+document.querySelectorAll('#gTabs button').forEach(b=>b.onclick=()=>{ gTab=b.dataset.t; openGarage(); $('garageSheet').querySelector('.body').scrollTop=0; });
+function bikeRate(){ return S.bikes.reduce((a,b)=>a+b.n*2,0)*(1+upLv('shop')*.25); }
+function bankCap(){ return Math.round(bikeRate()*(4+2*upLv('shop'))); }
+function tickIdle(){
+  const now=Date.now(), dt=Math.max(0,now-(S.idleTs||now))/3600000; S.idleTs=now;
+  if(!S.bikes.length) return;
+  S.bank=Math.min(bankCap(),(S.bank||0)+bikeRate()*dt);
+}
+function renderBikes(list){
+  tickIdle();
+  const bank=document.createElement('div'); bank.className='bank';
+  bank.innerHTML='<div class="tx"><div class="t1">'+coinSvg+'<span id="bankV">'+Math.floor(S.bank)+'</span></div><div class="t2" id="bankS"></div></div><button class="act" id="bankBtn">Topla</button>';
+  list.appendChild(bank);
+  const h=document.createElement('div'); h.className='h3'; h.textContent=S.bikes.length?'Bisikletlerin':'Henüz bisiklet yok'; list.appendChild(h);
+  if(!S.bikes.length){ const p=document.createElement('p'); p.className='note'; p.textContent='Bütün zincirleri son seviyeye getirip montajla. Kurduğun her bisiklet saatte coin kazandırır ve yarışa girer.'; list.appendChild(p); }
+  S.bikes.slice().sort((a,b)=>bikePower(b)-bikePower(a)).forEach(b=>{
+    const r=document.createElement('div'); r.className='lrow';
+    r.innerHTML='<div class="th" style="background-image:url(img/final.webp)"></div><div class="tx"><div class="t1">DH bisikleti #'+b.no+'</div><div class="t2">'+b.n+' parça · Güç <b>'+bikePower(b)+'</b> · '+Math.round(b.n*2*(1+upLv('shop')*.25))+' coin/sa</div><div class="t2" data-rest="'+b.no+'"></div></div>';
+    list.appendChild(r);
+  });
+  $('bankBtn').onclick=()=>{ const v=Math.floor(S.bank); if(v<1) return; S.bank-=v; S.coins+=v; SFX.order(); buzz([15,30,15]); toast('+'+v+' coin toplandı'); save(); render(); renderBikesLive(); };
+  renderBikesLive();
+}
+function renderBikesLive(){
+  const v=$('bankV'); if(!v) return; const b=Math.floor(S.bank);
+  v.textContent=b; $('bankBtn').disabled=b<1;
+  $('bankS').textContent=S.bikes.length?Math.round(bikeRate())+' coin/saat · en çok '+bankCap()+' birikir':'Bisiklet kurunca burada coin birikir';
+  document.querySelectorAll('[data-rest]').forEach(e=>{ const bk=S.bikes.find(x=>x.no==e.dataset.rest); if(!bk) return; const l=(bk.rest-Date.now())/1000; e.textContent=l>0?'Dinleniyor · '+mmss(l):'Yarışa hazır'; e.classList.toggle('g',l<=0); });
+}
+function renderUps(list){
+  const p=document.createElement('p'); p.className='note'; p.textContent='Yükseltmeler kalıcıdır, yeni oyunda da kalır.'; list.appendChild(p);
+  UPS.forEach(u=>{
+    const l=upLv(u.id), mx=l>=u.max, cost=u.cost[l];
+    const r=document.createElement('div'); r.className='lrow';
+    let dots=''; for(let k=0;k<u.max;k++) dots+='<i'+(k<l?' class="on"':'')+'></i>';
+    r.innerHTML='<div class="tx"><div class="t1">'+u.name+'</div><div class="t2">'+u.desc(l)+(mx?'':'<br>Sonraki: <b>'+u.desc(l+1)+'</b>')+'</div><div class="dots">'+dots+'</div></div>';
+    const b=document.createElement('button'); b.className='act'; b.innerHTML=mx?'Tamam':fmt(cost)+' coin'; b.disabled=mx||S.coins<cost;
+    b.onclick=()=>{ if(S.coins<cost) return; S.coins-=cost; S.up[u.id]=l+1; if(u.id==='cap') tickFree(); if(u.id==='speed'||u.id==='cap') S.freeTs=Math.min(S.freeTs,Date.now());
+      SFX.reveal(); buzz([15,30,15]); toast(u.name+' yükseldi'); save(); render(); openGarage(); };
+    r.appendChild(b); list.appendChild(r);
+  });
+}
+function renderCollection(list){
+  const n=Object.keys(S.found).length;
+  const pr=document.createElement('div'); pr.className='prog'; pr.style.marginTop='0'; pr.innerHTML='<b style="width:'+(n/TOTAL*100)+'%"></b>'; list.appendChild(pr);
   const add=(title,count,items)=>{
     const ch=document.createElement('div'); ch.className='chain';
     ch.innerHTML='<h3><span>'+title+'</span><span>'+count+'</span></h3><div class="row"></div>';
     items.forEach(t=>{
       const f=S.found[key(t)];
       const g=document.createElement('button'); g.className='gitem'+(f?'':' lock');
-      g.innerHTML='<div class="im"><img alt="" '+(t.c==='final'?'style="object-fit:cover;padding:0" ':'')+'src="'+itemImg(t)+'">'+(f?'<span class="lv">'+(t.c==='final'?'DH':t.l)+'</span>':'')+'</div><p>'+(f?itemName(t):'?')+'</p>';
+      g.innerHTML='<div class="im"><img alt="" loading="lazy" '+(t.c==='final'?'style="object-fit:cover;padding:0" ':'')+'src="'+itemImg(t)+'">'+(f?'<span class="lv">'+(t.c==='final'?'DH':t.l)+'</span>':'')+'</div><p>'+(f?itemName(t):'?')+'</p>';
       g.onclick=()=>showDetail(t);
       ch.querySelector('.row').appendChild(g);
     });
@@ -850,7 +1110,189 @@ function openGarage(){
     add(c.name,open?its.filter(t=>S.found[key(t)]).length+'/'+its.length:'Seviye '+c.lvl+' ile açılır',its);
     if(!open) list.lastChild.classList.add('locked'); });
   add('Ödül',(S.found['final:1']?1:0)+'/1',[{c:'final',l:1}]);
-  $('garageSheet').hidden=false;
+}
+function renderGarageBtn(){
+  const b=Math.floor(S.bank||0);
+  $('garageCount').textContent=b>=5?'+'+b+' coin':Object.keys(S.found).length+'/'+TOTAL;
+  $('garage').classList.toggle('ready',b>=5);
+}
+
+// ---- sandıklar ----
+function chestSvg(type,dim){
+  const c=type?CHEST[type].color:'#3a3a3a';
+  return '<svg viewBox="0 0 64 56" aria-hidden="true"'+(dim?' style="opacity:.35"':'')+'><path d="M6 22c0-9 6-16 14-16h24c8 0 14 7 14 16v2H6z" fill="'+c+'"/><path d="M6 22c0-9 6-16 14-16h24c8 0 14 7 14 16v2H6z" fill="#fff" opacity=".18"/><rect x="6" y="24" width="52" height="28" rx="5" fill="'+c+'"/><rect x="6" y="24" width="52" height="5" fill="#000" opacity=".22"/><rect x="28" y="6" width="8" height="46" fill="#000" opacity=".18"/><rect x="27" y="22" width="10" height="12" rx="2.5" fill="#111"/><circle cx="32" cy="28" r="1.8" fill="'+c+'"/></svg>';
+}
+const chestDur=t=>CHEST[t].dur*(1-.15*upLv('chest'))*1000;
+const chestLeft=ch=>ch.start?Math.max(0,ch.start+chestDur(ch.t)-Date.now())/1000:chestDur(ch.t)/1000;
+const skipCost=sec=>Math.max(2,Math.ceil(sec/60)*4);
+function giveChest(type,why,quiet){
+  const i=S.chests.findIndex(c=>!c);
+  if(i<0){ S.coins+=CHEST[type].sell; toast('Sandık yerleri dolu. '+CHEST[type].name+' sandık +'+CHEST[type].sell+' coin oldu.'); save(); render(); return; }
+  S.chests[i]={t:type,start:null}; save(); render();
+  bump('chestBtn'); if(!quiet) toast((why?why+'. ':'')+CHEST[type].name+' sandık kazandın.');
+}
+function renderChestBtn(){
+  const cs=S.chests.filter(Boolean), run=cs.find(c=>c.start), ready=cs.filter(c=>c.start&&chestLeft(c)<=0).length;
+  const el=$('chestInfo'); let need=false;
+  if(ready){ el.textContent=ready+' hazır'; need=true; }
+  else if(run) el.textContent=mmss(chestLeft(run));
+  else if(cs.length){ el.textContent=cs.length+' kapalı'; need=true; }
+  else el.textContent='boş';
+  $('chestBtn').classList.toggle('ready',need);
+}
+function openChests(){ renderChests(); $('chestSheet').hidden=false; }
+function renderChests(){
+  const box=$('chestSlots'); box.innerHTML='';
+  const run=S.chests.find(c=>c&&c.start&&chestLeft(c)>0);
+  S.chests.forEach((ch,i)=>{
+    const d=document.createElement('button'); d.className='chest';
+    if(!ch){ d.classList.add('empty'); d.innerHTML=chestSvg(null)+'<b>Boş</b><small>yer</small>'; box.appendChild(d); return; }
+    const left=chestLeft(ch);
+    if(ch.start&&left<=0){ d.classList.add('ready'); d.innerHTML=chestSvg(ch.t)+'<b>'+CHEST[ch.t].name+'</b><small>Aç</small>'; }
+    else if(ch.start){ d.classList.add('run'); d.innerHTML=chestSvg(ch.t)+'<b>'+CHEST[ch.t].name+'</b><small>'+mmss(left)+'</small>'; }
+    else d.innerHTML=chestSvg(ch.t)+'<b>'+CHEST[ch.t].name+'</b><small>'+(run?mmss(left):'Başlat')+'</small>';
+    d.onclick=()=>tapChest(i);
+    box.appendChild(d);
+  });
+  const q=S.queue.length;
+  $('chestSub').textContent=(run?'Bir sandık açılıyor.':'Bir sandığa dokun, açılmaya başlasın.')+(q?' '+q+' parça kasada bekliyor.':'');
+}
+function tapChest(i){
+  const ch=S.chests[i]; if(!ch) return; const left=chestLeft(ch);
+  if(ch.start&&left<=0) return openChest(i);
+  const run=S.chests.find(c=>c&&c.start&&chestLeft(c)>0);
+  if(!ch.start&&!run){ ch.start=Date.now(); SFX.move(); save(); renderChests(); renderChestBtn(); return; }
+  const cost=skipCost(left);
+  ovShow('<div class="kick">'+CHEST[ch.t].name+' sandık</div>'+chestSvg(ch.t).replace('<svg','<svg class="bigchest"')+'<h2>'+(ch.start?mmss(left)+' kaldı':'Sırada')+'</h2><p class="sub">'+(ch.start?'Beklemeden açabilirsin.':'Önce açılan sandık bitmeli. İstersen hemen aç.')+'</p><div class="btns two"><button class="btn" id="ovNo">Bekle</button><button class="btn primary" id="ovYes">'+cost+' coin ile aç</button></div>');
+  $('ovNo').onclick=ovHide;
+  $('ovYes').onclick=()=>{ if(S.coins<cost){ SFX.nope(); toast('Coin yetmiyor.'); return; } S.coins-=cost; ovHide(); openChest(i); };
+}
+function rollChest(type){
+  const d=CHEST[type], act=active(), out={coins:d.coins[0]+Math.floor(Math.random()*(d.coins[1]-d.coins[0]+1)),parts:[],top:null};
+  for(let k=0;k<d.parts;k++){
+    let c=pickOne(act), l=d.lv[0]+Math.floor(Math.random()*(d.lv[1]-d.lv[0]+1));
+    // bazen henüz bulunmamış parçaya yönelsin
+    if(Math.random()<.35){ const un=[]; act.forEach(ch=>{ for(let x=d.lv[0];x<=d.lv[1];x++) if(x<ch.items.length&&!S.found[ch.id+':'+x]) un.push([ch,x]); }); if(un.length){ const u=pickOne(un); c=u[0]; l=u[1]; } }
+    out.parts.push({c:c.id,l:Math.min(l,c.items.length-1)});
+  }
+  if(d.top){ const c=pickOne(act); out.top={c:c.id,l:c.items.length}; }
+  return out;
+}
+function openChest(i){
+  const ch=S.chests[i]; if(!ch) return; S.chests[i]=null;
+  const r=rollChest(ch.t); S.coins+=r.coins; S.stats.chest++;
+  r.parts.forEach(t=>S.queue.push(t)); if(r.top){ S.rack[r.top.c]=(S.rack[r.top.c]||0)+1; discover(r.top); }
+  save(); renderChests(); render();
+  ovShow('<div class="kick">'+CHEST[ch.t].name+' sandık</div><div id="ovChest">'+chestSvg(ch.t).replace('<svg','<svg class="bigchest shake"')+'</div><div id="ovLoot" hidden></div>');
+  SFX.crate(); setTimeout(()=>SFX.crate(),250); buzz([10,40,10,40,30]);
+  setTimeout(()=>{
+    $('ovChest').hidden=true; const L=$('ovLoot'); L.hidden=false;
+    let h='<div class="loot"><div class="cn">'+coinSvg+'+'+r.coins+'</div>';
+    const all=r.parts.concat(r.top?[r.top]:[]);
+    all.forEach((t,k)=>{ h+='<div style="animation-delay:'+(k+1)*.08+'s"><img alt="" src="'+itemImg(t)+'"><span class="lv">'+t.l+'</span></div>'; });
+    h+='</div><h2>'+r.parts.length+' parça çıktı</h2><p class="sub">Parçalar kasada bekliyor. Kasa aç ile bedava gelir.'+(r.top?' '+itemName(r.top)+' doğrudan montaj rafına gitti.':'')+'</p><div class="btns"><button class="btn primary" id="ovOk">Topla</button></div>';
+    L.innerHTML=h; $('ovOk').onclick=ovHide; SFX.reveal();
+  },750);
+}
+function ovShow(html){ $('ovCard').innerHTML=html; $('ov').hidden=false; }
+function ovHide(){ $('ov').hidden=true; if(raceAnim){ cancelAnimationFrame(raceAnim); raceAnim=0; } }
+$('ov').addEventListener('click',e=>{ if(e.target.id==='ov'&&!$('ovOk')&&!racing) ovHide(); });
+
+// ---- yarış ----
+let raceAnim=0, racing=false;
+const readyBikes=()=>S.bikes.filter(b=>b.rest<=Date.now()).sort((a,b)=>bikePower(b)-bikePower(a));
+function renderRaceBtn(){
+  const el=$('raceInfo'), rb=readyBikes();
+  if(!S.bikes.length){ el.textContent='bisiklet yok'; $('raceBtn').classList.remove('ready'); return; }
+  if(rb.length){ el.textContent=rb.length+' hazır'; $('raceBtn').classList.add('ready'); return; }
+  const next=Math.min(...S.bikes.map(b=>b.rest)); el.textContent=mmss((next-Date.now())/1000); $('raceBtn').classList.remove('ready');
+}
+function openRace(){ renderRaceList(true); $('raceSheet').hidden=false; }
+function renderRaceList(full){
+  const R=S.race, rb=readyBikes();
+  $('raceTitle').textContent='Sezon '+R.season;
+  $('raceSub').textContent=(R.cups||0)+' kupa · '+(S.bikes.length?(rb.length?'En iyi hazır bisiklet: güç '+bikePower(rb[0]):'Bisikletlerin dinleniyor'):'Yarış için önce montajla bir bisiklet kur');
+  const L=$('raceList');
+  if(full||L.children.length!==TRACKS.length){
+    L.innerHTML='';
+    TRACKS.forEach((name,i)=>{
+      const r=document.createElement('div'); r.className='lrow'; r.dataset.i=i;
+      r.innerHTML='<div class="th" style="background:#1c1c1c;color:'+(i<=R.track?'#fff':'#555')+'">'+(i+1)+'</div><div class="tx"><div class="t1"></div><div class="t2"></div></div><button class="act"></button>';
+      r.querySelector('.act').onclick=()=>startRace(i);
+      L.appendChild(r);
+    });
+  }
+  [...L.children].forEach((r,i)=>{
+    const open=i<=R.track, best=R.best[i], d=trackDiff(i);
+    r.classList.toggle('dim',!open);
+    r.querySelector('.t1').textContent=TRACKS[i]+(i===TRACKS.length-1?' · final':'');
+    r.querySelector('.t2').innerHTML='Zorluk <b>'+d+'</b>'+(best?' · En iyi: '+best+'.':'')+(open?'':' · İlk 3 ile açılır');
+    const b=r.querySelector('.act'); b.textContent=open?'Yarış':'Kilitli'; b.disabled=!open||!rb.length;
+  });
+}
+function startRace(i){
+  const rb=readyBikes(); if(!rb.length||racing) return;
+  const bike=rb[0], pw=bikePower(bike), d=trackDiff(i);
+  const names=RIVALS.slice().sort(()=>Math.random()-.5).slice(0,5);
+  const field=[{name:'Sen',me:true,perf:pw+Math.random()*40}].concat(names.map(n=>({name:n,perf:d-20+Math.random()*50})));
+  const order=field.slice().sort((a,b)=>b.perf-a.perf), place=order.findIndex(x=>x.me)+1;
+  const top=order[0].perf; field.forEach(f=>f.t=3000*(1+(top-f.perf)/220));
+  bike.rest=Date.now()+REST; S.stats.race++;
+  racing=true; save(); $('raceSheet').hidden=true;
+  let h='<div class="kick">'+TRACKS[i]+' · Sezon '+S.race.season+'</div><h2 id="raceH">Yarış başladı</h2><p class="sub">DH bisikleti #'+bike.no+' · güç '+pw+' · zorluk '+d+'</p><div class="lanes">';
+  field.forEach((f,k)=>h+='<div class="lane'+(f.me?' me':'')+'"><span>'+f.name+'</span><div class="tr"><b id="ln'+k+'"></b></div><i id="lp'+k+'"></i></div>');
+  h+='</div><div id="raceRes"></div>';
+  ovShow(h); SFX.crate();
+  const t0=performance.now(); let shown=0;
+  const step=now=>{
+    const el=now-t0;
+    field.forEach((f,k)=>{ const p=Math.min(1,el/f.t), e=p<1?p*(0.92+0.08*Math.sin(el/180+k)):1; const b=$('ln'+k); if(b) b.style.width=(e*100)+'%';
+      if(p>=1&&!f.done){ f.done=true; shown++; const pe=$('lp'+k); if(pe) pe.textContent=shown; if(f.me) SFX.move(); } });
+    if(field.every(f=>f.done)){ raceAnim=0; return finishRace(i,place,bike); }
+    raceAnim=requestAnimationFrame(step);
+  };
+  raceAnim=requestAnimationFrame(step);
+}
+function finishRace(i,place,bike){
+  const R=S.race, last=i===TRACKS.length-1, sz=R.season;
+  let coins=8, chest=null, cups=0;
+  if(place===1){ coins=30+10*i+10*(sz-1); chest=i>=5?'gold':'silver'; cups=3; S.stats.win++; }
+  else if(place===2){ coins=20+6*i+6*(sz-1); chest=i>=5?'silver':'bronze'; cups=2; }
+  else if(place===3){ coins=12+4*i+4*(sz-1); chest='bronze'; cups=1; }
+  S.coins+=coins; R.cups=(R.cups||0)+cups; S.score+=[0,900,500,250,80,80,80][place];
+  if(!R.best[i]||place<R.best[i]) R.best[i]=place;
+  let extra='';
+  if(place<=3&&i===R.track&&!last){ R.track=i+1; extra=' '+TRACKS[i+1]+' açıldı.'; }
+  let season=false;
+  if(place<=3&&last&&i<=R.track){ season=true; R.season++; R.track=0; R.best={}; extra=' Sezonu tamamladın, efsane sandık senin. Sezon '+R.season+' daha zor.'; }
+  save(); render();
+  const res=$('raceRes'); if(!res){ racing=false; return; }
+  $('raceH').textContent='Yarış bitti';
+  const msg=place===1?'Kazandın':place<=3?'Podyum':'Bitirdin';
+  res.innerHTML='<div class="place">'+place+'.</div><h2>'+msg+'</h2><p class="sub">+'+coins+' coin'+(cups?' · +'+cups+' kupa':'')+(chest?' · '+CHEST[chest].name+' sandık':'')+'.'+extra+(place>3?' Yarış ayarı yükseltmesi ve daha çok parçalı bisiklet gücü artırır.':'')+'</p><div class="btns two"><button class="btn" id="ovOk">Tamam</button><button class="btn primary" id="ovAgain">Yarış listesi</button></div>';
+  $('ovOk').onclick=()=>{ racing=false; ovHide(); };
+  $('ovAgain').onclick=()=>{ racing=false; ovHide(); openRace(); };
+  if(place<=3){ SFX.order(); buzz([20,40,20]); } else SFX.nope();
+  if(chest) giveChest(chest,null,true);
+  if(season) giveChest('epic',null,true);
+}
+
+// ---- günlük ödül ----
+function dayStr(d){ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function dailyNext(){ const y=dayStr(new Date(Date.now()-864e5)); return S.daily.day===y?S.daily.streak%7+1:1; }
+function dailyAvail(){ return S.daily.day!==dayStr(new Date()); }
+function maybeDaily(){ if(S.started&&dailyAvail()&&$('modal').hidden&&$('reveal').hidden&&$('ov').hidden) showDaily(); }
+function rewardHtml(r){ return r.c?coinSvg.replace('class="i"','class="i" style="width:22px;height:22px"')+r.c:chestSvg(r.chest); }
+function showDaily(){
+  const av=dailyAvail(), n=av?dailyNext():S.daily.streak;
+  let h='<div class="kick">Günlük ödül</div><h2>'+(av?n+'. gün':'Yarın yine gel')+'</h2><p class="sub">Her gün gir, ödül büyüsün. Bir gün kaçırırsan baştan başlar.</p><div class="days">';
+  DAILY.forEach((r,k)=>{ const d=k+1, cls=d<n||(!av&&d===n)?'past':(av&&d===n?'now':''); h+='<div class="day '+cls+'"><small>'+d+'. gün</small><div class="rw">'+rewardHtml(r)+'</div></div>'; });
+  h+='</div><div class="btns">'+(av?'<button class="btn primary" id="ovOk">Ödülü al</button>':'<button class="btn" id="ovOk">Kapat</button>')+'</div>';
+  ovShow(h);
+  $('ovOk').onclick=()=>{
+    if(av){ const r=DAILY[n-1]; S.daily={day:dayStr(new Date()),streak:n}; if(r.c){ S.coins+=r.c; toast('+'+r.c+' coin'); } else giveChest(r.chest); SFX.order(); buzz([15,30,15]); save(); render(); }
+    ovHide();
+  };
 }
 
 let toastT;
@@ -867,18 +1309,26 @@ CHAINS.forEach(c=>c.items.forEach(it=>{ const im=new Image(); im.src='img/'+it[1
 ['final','hero'].forEach(n=>{ const im=new Image(); im.src='img/'+n+'.webp'; });
 // ---- bedava kasa ----
 function tickFree(){
-  if(S.free>=FREE_MAX){ S.freeTs=Date.now(); return; }
-  const n=Math.floor((Date.now()-S.freeTs)/(FREE_EVERY*1000));
-  if(n>0){ S.free=Math.min(FREE_MAX,S.free+n); S.freeTs+=n*FREE_EVERY*1000; if(S.free>=FREE_MAX) S.freeTs=Date.now(); }
+  const FM=freeMax(), FE=freeEvery();
+  if(S.free>=FM){ S.freeTs=Date.now(); return; }
+  const n=Math.floor((Date.now()-S.freeTs)/(FE*1000));
+  if(n>0){ S.free=Math.min(FM,S.free+n); S.freeTs+=n*FE*1000; if(S.free>=FM) S.freeTs=Date.now(); }
 }
+const mmss=sec=>{ sec=Math.max(0,Math.ceil(sec)); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s2=sec%60; return h?h+' sa '+m+' dk':m+':'+String(s2).padStart(2,'0'); };
 function renderCrate(){
   tickFree();
-  const left=Math.max(0,FREE_EVERY-Math.floor((Date.now()-S.freeTs)/1000));
-  const mmss=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
-  $('crateCost').textContent=S.free>0?'Bedava · '+S.free:CRATE+' coin · '+mmss;
-  $('crate').disabled=S.free<=0&&S.coins<CRATE;
+  const left=freeEvery()-(Date.now()-S.freeTs)/1000;
+  $('crateCost').textContent=S.queue.length?'Sandıktan · '+S.queue.length:S.free>0?'Bedava · '+S.free:CRATE+' coin · '+mmss(left);
+  $('crate').disabled=!S.queue.length&&S.free<=0&&S.coins<CRATE;
 }
-setInterval(()=>{ if(!S.started) return; const before=S.free; renderCrate(); if(S.free!==before){ save(); if(S.free>before) toast('Bedava kasa hazır'); } },1000);
+setInterval(()=>{
+  if(!S.started) return;
+  const before=S.free; tickIdle(); renderCrate(); renderChestBtn(); renderRaceBtn(); renderGarageBtn();
+  if(!$('chestSheet').hidden) renderChests();
+  if(!$('raceSheet').hidden) renderRaceList();
+  if(!$('garageSheet').hidden&&gTab==='bikes') renderBikesLive();
+  if(S.free!==before){ save(); if(S.free>before) toast('Bedava kasa hazır'); }
+},1000);
 let combo=0,lastMerge=0;
 
 // ---- günlük görevler ----
@@ -892,10 +1342,19 @@ function taskProgress(type){
   ensureTasks(); S.tasks.list.forEach(t=>{ if(t.type===type&&!t.claimed&&t.p<t.n){ t.p++; if(t.p===t.n) setTimeout(()=>toast('Görev tamam. Ödülünü al.'),300); } });
 }
 function claimable(){ ensureTasks(); return S.tasks.list.filter(t=>t.p>=t.n&&!t.claimed).length; }
-function renderTaskBtn(){
-  ensureTasks(); const c=claimable(), done=S.tasks.list.filter(t=>t.claimed).length;
-  $('tasksBtn').classList.toggle('ready',c>0);
-  $('taskCount').textContent=c>0?c+' ödül':done+'/3';
+function renderTaskBtn(){ $('taskDot').hidden=!(claimable()>0||achClaimable()>0); }
+function statOf(id){ return id==='found'?Object.keys(S.found).length:(S.stats[id]||0); }
+function achClaimable(){ return ACH.filter(a=>{ const k=S.ach[a.id]||0; return k<a.tiers.length&&statOf(a.id)>=a.tiers[k]; }).length; }
+function renderAch(){
+  const L=$('achList'); L.innerHTML='';
+  ACH.forEach(a=>{
+    const k=S.ach[a.id]||0, done=k>=a.tiers.length, goal=a.tiers[Math.min(k,a.tiers.length-1)], v=statOf(a.id), rw=ACH_REW[Math.min(k,ACH_REW.length-1)], ok=!done&&v>=goal;
+    const d=document.createElement('div'); d.className='task'+(done?' done':'');
+    d.innerHTML='<div class="tx"><div class="t1">'+a.text(goal)+'</div><div class="t2">'+(rw.c?coinSvg+'+'+rw.c+' coin':CHEST[rw.chest].name+' sandık')+' · '+fmt(Math.min(v,goal))+'/'+fmt(goal)+'</div><div class="pb"><b style="width:'+(Math.min(v,goal)/goal*100)+'%"></b></div></div>';
+    const b=document.createElement('button'); b.className='claim'; b.textContent=done?'Bitti':'Al'; b.disabled=!ok;
+    b.onclick=()=>{ S.ach[a.id]=k+1; if(rw.c){ S.coins+=rw.c; toast('+'+rw.c+' coin'); } else giveChest(rw.chest,'Başarım'); SFX.order(); buzz([15,30,15]); save(); render(); openTasks(); };
+    d.appendChild(b); L.appendChild(d);
+  });
 }
 function openTasks(){
   ensureTasks(); const L=$('taskList'); L.innerHTML='';
@@ -908,13 +1367,14 @@ function openTasks(){
     d.appendChild(b); L.appendChild(d);
   });
   $('taskSub').textContent='Her gün yenilenir. Bugün '+S.tasks.list.filter(t=>t.claimed).length+'/3 tamamlandı.';
+  renderAch();
   $('taskSheet').hidden=false;
 }
 
 // eski kayda bir kerelik hediye coin
 let giftNow=false;
 if(S.started&&!S.gift2){ S.coins+=GIFT; S.gift2=true; giftNow=true; save(); }
-ensureTasks(); ensureOrders(); fit(); render(); showStart();
+tickIdle(); ensureTasks(); ensureOrders(); fit(); render(); showStart();
 })();
 </script>
 </body>
